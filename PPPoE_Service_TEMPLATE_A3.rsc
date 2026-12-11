@@ -69,4 +69,4 @@
 } on-error={}
 #
 :do {/file remove [find name~"$findFileRemove"];} on-error={ };
-:put "\r\n\nScript PASSED All Done! \r\n\n configuration restored \r\n REBOOT......! \n\n\n\n"; } on-error={:put "\r\n\n == R E D O == \r\n\n\n"};
+:put "\r\n\nScript PASSED All Done! \r\n\n PPPoE configuration Done \r\n REBOOT......! \n\n\n\n"; } on-error={:put "\r\n\n == R E D O == \r\n\n\n"};
