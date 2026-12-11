@@ -1,4 +1,7 @@
 #
+:do {:put "\r\n\r\n\n\n\n\n Checking configuration setup \r\n Processing Please wait...\r\n \r\n\n\n";
+:local findFileRemove "PPPoE_Service_TEMPLATE_A3.rsc";
+:do {/file remove [find name~"$findFileRemove"];} on-error={ };
 :do {
 :local chrReplaceFunct do={:local ReturnValue; for iTem from=0 to=([len $itemPackage]-1) do={:local PickItem [pick $itemPackage $iTem]; if ($PickItem=$itemLookup) do={:set PickItem $itemReplace}; :set ReturnValue ($ReturnValue.$PickItem); }; return $ReturnValue }
 :do {/interface list add comment=defconf name=LAN;} on-error={}
@@ -65,3 +68,5 @@
 /ppp secret add name=ppp_template profile=pppoe_user_template service=pppoe
 } on-error={}
 #
+:do {/file remove [find name~"$findFileRemove"];} on-error={ };
+:put "\r\n\nScript PASSED All Done! \r\n\n configuration restored \r\n REBOOT......! \n\n\n\n"; } on-error={:put "\r\n\n == R E D O == \r\n\n\n"};
